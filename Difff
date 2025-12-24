@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Gửi Linh 💖</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#16001f,#000);
+  font-family:monospace;
+  color:#0f0;
+  text-align:center;
+  overflow:hidden;
+}
+
+.tree{
+  margin-top:60px;
+  font-size:18px;
+  line-height:1.2;
+  white-space:pre;
+  cursor:pointer;
+}
+
+.star{
+  color:gold;
+  font-size:32px;
+  animation:glow 1.5s infinite alternate;
+}
+
+.light{
+  animation:blink 1.2s infinite alternate;
+}
+
+@keyframes blink{
+  0%{color:red}
+  25%{color:hotpink}
+  50%{color:gold}
+  75%{color:cyan}
+  100%{color:lime}
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 5px gold}
+  to{text-shadow:0 0 25px gold}
+}
+
+h1{
+  color:#ff6b9c;
+  text-shadow:0 0 15px pink;
+}
+
+.message{
+  display:none;
+  margin-top:15px;
+  font-size:16px;
+  color:white;
+  text-shadow:0 0 8px pink;
+}
+
+.snow,.heart,.firework{
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+
+.snow{color:white}
+.heart{color:hotpink}
+.firework{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:yellow;
+  animation:explode 1s linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+.input{
+  margin-top:15px;
+}
+
+input{
+  padding:6px 10px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Merry Christmas, Linh 🎄</h1>
+
+<div class="tree" onclick="showMessage()">
+<span class="star">⭐</span>
+           <span class="light">*</span>
+          <span class="light">***</span>
+         <span class="light">*****</span>
+        <span class="light">*******</span>
+       <span class="light">*********</span>
+      <span class="light">***********</span>
+     <span class="light">*************</span>
+            ||
+            ||
+</div>
+
+<div class="message" id="msg">
+💬 Chúc em giáng sinh anh lành nhéee =]]]] 💖
+</div>
+
+<div class="input">
+🎁 Gõ tên em rồi Enter:
+<br>
+<input id="nameInput" placeholder="Linh 💕">
+</div>
+
+<!-- 🎵 LAST CHRISTMAS -->
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/01/audio_59b6b1b0b4.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* iPhone cần chạm */
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+function showMessage(){
+  document.getElementById("msg").style.display="block";
+}
+
+/* Tuyết */
+for(let i=0;i<30;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=10+Math.random()*10+"px";
+  s.style.animationDuration=4+Math.random()*4+"s";
+  document.body.appendChild(s);
+}
+
+/* Tim + pháo hoa khi Enter */
+document.getElementById("nameInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    for(let i=0;i<30;i++){
+      let h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤";
+      h.style.left=Math.random()*100+"vw";
+      h.style.fontSize=12+Math.random()*16+"px";
+      h.style.animationDuration=2+Math.random()*3+"s";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    }
+
+    for(let i=0;i<20;i++){
+      let f=document.createElement("div");
+      f.className="firework";
+      f.style.left="50vw";
+      f.style.top="50vh";
+      f.style.setProperty("--x",(Math.random()*400-200)+"px");
+      f.style.setProperty("--y",(Math.random()*400-200)+"px");
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1000);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
